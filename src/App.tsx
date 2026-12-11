@@ -1,5 +1,5 @@
 
-
+import LatestInsights from "./components/LatestInsights";
 import ContactForm from "./components/ContactForm";
 import FAQAccordion from "./components/FAQAccordion";
 import Navbar from "./components/Navbar";
@@ -37,6 +37,7 @@ function App() {
       
       <FAQAccordion />
       <CallToAction />
+      <LatestInsights/>
       <ContactForm/>
       <Footer />
     </>
