@@ -16,7 +16,10 @@ function PostCard({ post }: PostCardProps) {
 
             <p>{post.body}</p>
 
-            <Link to={`/insights/${post.id}`} className="read-more">
+            <Link
+                to={`/insights/${post.id}`}
+                className="read-more"
+            >
                 Read More →
             </Link>
 
@@ -25,4 +28,6 @@ function PostCard({ post }: PostCardProps) {
 }
 
 export default PostCard;
+
+
 

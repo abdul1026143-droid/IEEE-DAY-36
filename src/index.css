@@ -1,4 +1,29 @@
-:root {
+
+@import "tailwindcss";
+
+@source "./";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* :root {
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
@@ -164,11 +189,10 @@ code {
 
 
 
+/* 
 
 
 
-
-/* ===== LATEST INSIGHTS SECTION ===== */
 
 .latest-insights {
     padding: 80px 8%;
@@ -176,7 +200,6 @@ code {
     color: #172033;
 }
 
-/* Header */
 
 .insights-header {
     display: flex;
@@ -198,7 +221,6 @@ code {
     color: #64748b;
 }
 
-/* Refresh Button */
 
 .insights-header button {
     padding: 12px 22px;
@@ -223,7 +245,6 @@ code {
     transform: none;
 }
 
-/* Search Section */
 
 .insights-search {
     display: flex;
@@ -260,7 +281,7 @@ code {
     background: #cbd5e1;
 }
 
-/* Posts Grid */
+ 
 
 .insights-grid {
     display: grid;
@@ -268,7 +289,6 @@ code {
     gap: 24px;
 }
 
-/* Individual Post Card */
 
 .post-card {
     padding: 26px;
@@ -310,7 +330,6 @@ code {
     line-height: 1.8;
 }
 
-/* Loading State */
 
 .latest-insights > p {
     color: #64748b;
@@ -318,7 +337,6 @@ code {
     padding: 20px 0;
 }
 
-/* Error State */
 
 .error-message {
     padding: 20px;
@@ -338,7 +356,6 @@ code {
     cursor: pointer;
 }
 
-/* ===== RESPONSIVE DESIGN ===== */
 
 @media (max-width: 1000px) {
     .insights-grid {
@@ -367,4 +384,4 @@ code {
     .insights-search {
         flex-direction: column;
     }
-}
+} */ 

@@ -6,22 +6,12 @@ import PostCard from "./PostCard";
 
 function LatestInsights() {
 
-    // Store API posts
     const [posts, setPosts] = useState<Post[]>([]);
-
-    // Track loading
     const [loading, setLoading] = useState(true);
-
-    // Store errors
     const [error, setError] = useState("");
-
-    // Store search input
     const [search, setSearch] = useState("");
-
-    // Trigger API refresh
     const [refresh, setRefresh] = useState(0);
 
-    // Fetch posts when component loads or refresh changes
     useEffect(() => {
 
         const controller = new AbortController();
@@ -38,8 +28,10 @@ function LatestInsights() {
 
             } catch (err) {
 
-                if (err instanceof Error &&
-                    err.name === "AbortError") {
+                if (
+                    err instanceof Error &&
+                    err.name === "AbortError"
+                ) {
                     return;
                 }
 
@@ -55,100 +47,136 @@ function LatestInsights() {
 
         getPosts();
 
-        // Cleanup function
         return () => {
             controller.abort();
         };
 
     }, [refresh]);
 
-    // Filter posts according to search
     const filteredPosts = posts.filter((post) =>
         post.title.toLowerCase().includes(search.toLowerCase())
     );
 
     return (
-        <section className="latest-insights">
+        <section className="bg-slate-950 px-6 py-20 text-white">
 
-            <div className="insights-header">
+            <div className="mx-auto max-w-7xl">
 
-                <div>
-                    <h2>Latest Insights</h2>
-                    <p>Explore our latest articles and updates.</p>
+                {/* Header */}
+
+                <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+
+                    <div>
+                        <span className="text-sm font-semibold uppercase tracking-widest text-cyan-400">
+                            Our Blog
+                        </span>
+
+                        <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+                            Latest Insights
+                        </h2>
+
+                        <p className="mt-3 text-slate-400">
+                            Explore our latest articles and updates.
+                        </p>
+                    </div>
+
+                    <button
+                        onClick={() => setRefresh((prev) => prev + 1)}
+                        disabled={loading}
+                        className="w-fit rounded-lg bg-cyan-500 px-6 py-3 font-semibold text-slate-950 transition duration-300 hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        {loading ? "Loading..." : "Refresh Posts"}
+                    </button>
+
                 </div>
 
-                <button
-                    onClick={() => setRefresh((prev) => prev + 1)}
-                    disabled={loading}
-                >
-                    {loading ? "Loading..." : "Refresh"}
-                </button>
+                {/* Search */}
 
-            </div>
+                <div className="mt-10 flex flex-col gap-3 sm:flex-row">
 
-            {/* Search */}
-            <div className="insights-search">
+                    <input
+                        type="text"
+                        placeholder="Search posts by title..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        className="w-full rounded-lg border border-slate-700 bg-slate-900 px-5 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+                    />
 
-                <input
-                    type="text"
-                    placeholder="Search posts by title..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                />
+                    {search && (
+                        <button
+                            onClick={() => setSearch("")}
+                            className="rounded-lg border border-slate-700 px-5 py-3 text-slate-300 transition hover:bg-slate-800 hover:text-white"
+                        >
+                            Clear Search
+                        </button>
+                    )}
 
-                {search && (
-                    <button onClick={() => setSearch("")}>
-                        Clear Search
-                    </button>
+                </div>
+
+                {/* Loading State */}
+
+                {loading && (
+                    <div className="py-16 text-center">
+                        <p className="animate-pulse text-lg text-cyan-400">
+                            Loading posts...
+                        </p>
+                    </div>
+                )}
+
+                {/* Error State */}
+
+                {!loading && error && (
+                    <div className="mt-10 rounded-xl border border-red-500/30 bg-red-500/10 p-6 text-center">
+                        <p className="text-red-400">{error}</p>
+
+                        <button
+                            onClick={() => setRefresh((prev) => prev + 1)}
+                            className="mt-4 rounded-lg bg-red-500 px-5 py-2 font-semibold text-white transition hover:bg-red-600"
+                        >
+                            Try Again
+                        </button>
+                    </div>
+                )}
+
+                {/* Posts */}
+
+                {!loading && !error && (
+
+                    <>
+                        {posts.length === 0 ? (
+
+                            <p className="py-16 text-center text-slate-400">
+                                No posts available.
+                            </p>
+
+                        ) : filteredPosts.length === 0 ? (
+
+                            <p className="py-16 text-center text-slate-400">
+                                No matching posts found.
+                            </p>
+
+                        ) : (
+
+<div className="insights-grid">
+                                {filteredPosts.map((post) => (
+                                    <PostCard
+                                        key={post.id}
+                                        post={post}
+                                    />
+                                ))}
+
+                            </div>
+
+                        )}
+                    </>
+
                 )}
 
             </div>
-
-            {/* Loading State */}
-            {loading && <p>Loading posts...</p>}
-
-            {/* Error State */}
-            {!loading && error && (
-                <div className="error-message">
-                    <p>{error}</p>
-                    <button onClick={() => setRefresh((prev) => prev + 1)}>
-                        Try Again
-                    </button>
-                </div>
-            )}
-
-            {/* Success and Empty States */}
-            {!loading && !error && (
-
-                <>
-                    {posts.length === 0 ? (
-
-                        <p>No posts available.</p>
-
-                    ) : filteredPosts.length === 0 ? (
-
-                        <p>No matching posts found.</p>
-
-                    ) : (
-
-                        <div className="insights-grid">
-
-                            {filteredPosts.map((post) => (
-                                <PostCard
-                                    key={post.id}
-                                    post={post}
-                                />
-                            ))}
-
-                        </div>
-
-                    )}
-                </>
-
-            )}
 
         </section>
     );
 }
 
 export default LatestInsights;
+
