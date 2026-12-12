@@ -1,8 +1,8 @@
 
 import { useState } from "react";
+import { NavLink, Link } from "react-router-dom";
 
 function Navbar() {
-
   const [menuOpen, setMenuOpen] = useState(false);
 
   function closeMenu() {
@@ -13,9 +13,9 @@ function Navbar() {
     <nav className="navbar">
 
       {/* Brand */}
-      <a href="#" className="brand" onClick={closeMenu}>
+      <Link to="/" className="brand" onClick={closeMenu}>
         ✦ NexaFlow
-      </a>
+      </Link>
 
       {/* Mobile Menu Button */}
       <button
@@ -28,32 +28,37 @@ function Navbar() {
       {/* Navigation Links */}
       <div className={`nav-links ${menuOpen ? "active" : ""}`}>
 
-        <a href="#features" onClick={closeMenu}>
-          Features
-        </a>
+        <NavLink to="/" end onClick={closeMenu}>
+          Home
+        </NavLink>
 
-        <a href="#statistics" onClick={closeMenu}>
-          Statistics
-        </a>
+        <NavLink to="/insights" onClick={closeMenu}>
+          Insights
+        </NavLink>
 
-        <a href="#testimonials" onClick={closeMenu}>
-          Testimonials
-        </a>
+        <NavLink to="/about" onClick={closeMenu}>
+          About
+        </NavLink>
 
-        <a href="#contact" className="mobile-cta" onClick={closeMenu}>
-          Get Started
-        </a>
+        <NavLink to="/contact" onClick={closeMenu}>
+          Contact
+        </NavLink>
 
       </div>
 
       {/* Desktop CTA */}
-      <a href="#contact" className="nav-cta">
+      <NavLink
+        to="/contact"
+        className="nav-cta"
+        onClick={closeMenu}
+      >
         Get Started
-      </a>
+      </NavLink>
 
     </nav>
   );
 }
 
 export default Navbar;
+
 
